@@ -2,12 +2,12 @@
 #!/bin/sh
 set -eu
 
-CONF="/opt/adguardhome/conf/AdGuardHome.yaml"
-WORK="/opt/adguardhome/work"
+CONF="/data/conf/AdGuardHome.yaml"
+WORK="/data/work"
 
-mkdir -p "$(dirname "$CONF")" "$WORK"
+mkdir -p /data/conf /data/work
 
-# 如果已经完成初始安装，则启用反向代理模式下的 DoH
+# 首次安装完成后，允许反向代理转发 HTTP DoH
 if [ -f "$CONF" ]; then
     if grep -q 'insecure_enabled:' "$CONF"; then
         sed -i \
